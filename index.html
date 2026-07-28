@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金猪府 · 品牌全案战略板 V7.0</title>
+<style>
+  :root {
+    --s: #fcfcfb; --s2: #f5f3ef;
+    --t1: #1a1816; --t2: #5c5854; --tm: #8c8882;
+    --gold: #c4822e; --rust: #b8452e; --deep: #2c2218;
+    --cream: #f5ead8; --bl: #e6e0d8; --bd: #d4cdc3;
+    --sh: rgba(44,34,24,0.06);
+    --r: 10px; --rl: 16px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f9f7f4; color: var(--t1); line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .board { max-width: 1280px; margin: 0 auto; padding: 48px 32px 80px; }
+
+  .hero { text-align: center; padding: 64px 0 48px; border-bottom: 1px solid var(--bl); margin-bottom: 56px; }
+  .hero .brand { font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; }
+  .hero h1 { font-size: 52px; font-weight: 800; letter-spacing: -0.02em; color: var(--deep); line-height: 1.15; }
+  .hero h1 span { display: block; color: var(--rust); }
+  .hero .sub { font-size: 17px; color: var(--t2); margin-top: 16px; font-weight: 400; max-width: 620px; margin-left: auto; margin-right: auto; }
+
+  .sec { margin-bottom: 56px; }
+  .sec-hd { display: flex; align-items: baseline; gap: 14px; margin-bottom: 32px; }
+  .sec-hd .tag { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--rust); text-transform: uppercase; }
+  .sec-hd h2 { font-size: 24px; font-weight: 700; color: var(--deep); }
+
+  .insight { background: var(--s2); border-radius: var(--rl); padding: 40px 44px; border: 1px solid var(--bl); margin-bottom: 56px; }
+  .insight .lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--rust); text-transform: uppercase; margin-bottom: 8px; }
+  .insight h2 { font-size: 26px; font-weight: 700; color: var(--deep); margin-bottom: 32px; }
+
+  .flow { display: grid; grid-template-columns: 1fr 60px 1fr; gap: 32px; align-items: start; }
+  @media (max-width: 900px) { .flow { grid-template-columns: 1fr; } }
+  .flow .col h3 { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid; }
+  .flow .prob h3 { color: var(--rust); border-color: var(--rust); }
+  .flow .sol h3 { color: var(--gold); border-color: var(--gold); }
+  .flow .item { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: #fff; border-radius: var(--r); margin-bottom: 10px; border: 1px solid var(--bl); }
+  .flow .item .ic { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .flow .item .ic.r { background: #fef0ed; } .flow .item .ic.y { background: #fef8ed; }
+  .flow .item .info strong { display: block; font-size: 14px; color: var(--deep); }
+  .flow .item .info span { font-size: 12px; color: var(--tm); }
+  .flow .sol .item { background: #fefcf7; border-color: #f0d89c; }
+
+  .arrows { display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 40px; gap: 32px; }
+  .arrows span { font-size: 26px; color: var(--gold); }
+  @media (max-width: 900px) { .arrows { flex-direction: row; padding-top: 0; } .arrows span { transform: rotate(90deg); } }
+
+  .eco { display: grid; grid-template-columns: 180px 1fr; gap: 36px; background: var(--s2); border-radius: var(--rl); padding: 36px; border: 1px solid var(--bl); margin-bottom: 40px; }
+  @media (max-width: 768px) { .eco { grid-template-columns: 1fr; } }
+  .pig-vis { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .pig-vis .pig-label { font-size: 14px; font-weight: 600; color: var(--deep); text-align: center; }
+  .pig-vis .pig-sub { font-size: 11px; color: var(--tm); text-align: center; }
+
+  .branches { display: flex; flex-direction: column; gap: 18px; }
+  .br { border-left: 3px solid; padding-left: 22px; padding-top: 4px; padding-bottom: 8px; }
+  .br.meat { border-color: #b8452e; } .br.lard { border-color: #c4822e; } .br.scrap { border-color: #8b6914; } .br.combo { border-color: #3a7d44; }
+  .br .br-title { font-size: 13px; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 2px; }
+  .br.meat .br-title { color: #b8452e; } .br.lard .br-title { color: #c4822e; } .br.scrap .br-title { color: #8b6914; } .br.combo .br-title { color: #3a7d44; }
+  .br .br-sub { font-size: 11px; color: var(--tm); margin-bottom: 10px; }
+  .br .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .br .tag { display: inline-block; padding: 5px 13px; border-radius: 18px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .br.meat .tag { background: #fef0ed; color: #7a2a1a; }
+  .br.lard .tag { background: #fef8ed; color: #7a5a1a; }
+  .br.scrap .tag { background: #fdf5e8; color: #7a5a1a; }
+  .br.combo .tag { background: #edf8ef; color: #2a5a30; }
+
+  .star-badge {
+    display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 12px;
+    background: #fef0ed; color: var(--rust); margin-left: 4px; vertical-align: middle;
+  }
+
+  .matrix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 56px; }
+  @media (max-width: 1000px) { .matrix { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .matrix { grid-template-columns: 1fr; } }
+  .mc {
+    background: #fff; border-radius: var(--rl); padding: 24px 20px 20px;
+    border: 1px solid var(--bl); box-shadow: 0 2px 8px var(--sh);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .mc:hover { box-shadow: 0 6px 24px rgba(44,34,24,0.10); transform: translateY(-2px); }
+  .mc .ci { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 14px; }
+  .mc .ci.r { background: #fef0ed; } .mc .ci.y { background: #fef8ed; } .mc .ci.g { background: #edf5e8; } .mc .ci.b { background: #f5ead8; }
+  .mc h4 { font-size: 15px; font-weight: 700; color: var(--deep); margin-bottom: 4px; }
+  .mc .cd { font-size: 12px; color: var(--tm); margin-bottom: 14px; }
+  .mc ul { list-style: none; }
+  .mc ul li { font-size: 12px; padding: 4px 0; color: var(--t2); border-bottom: 1px solid var(--bl); }
+  .mc ul li:last-child { border-bottom: none; }
+  .mc ul li .hl { color: var(--rust); font-weight: 600; }
+
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 56px; }
+  @media (max-width: 768px) { .pillars { grid-template-columns: 1fr; } }
+  .pil { background: #fff; border-radius: var(--rl); padding: 32px 28px; border: 1px solid var(--bl); text-align: center; }
+  .pil .n { font-size: 44px; font-weight: 800; color: var(--cream); line-height: 1; margin-bottom: -6px; }
+  .pil h4 { font-size: 16px; font-weight: 700; color: var(--deep); margin-bottom: 10px; }
+  .pil p { font-size: 13px; color: var(--t2); line-height: 1.7; }
+
+  .moat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 40px; }
+  @media (max-width: 768px) { .moat { grid-template-columns: repeat(2, 1fr); } }
+  .ml { text-align: center; padding: 22px 14px; border-radius: var(--r); }
+  .ml:nth-child(1) { background: #faf8f5; border: 1px solid #e6e0d8; }
+  .ml:nth-child(2) { background: #fef8ed; border: 1px solid #f0d89c; }
+  .ml:nth-child(3) { background: #fef0ed; border: 1px solid #f0b8a8; }
+  .ml:nth-child(4) { background: #fdf0e8; border: 1px solid #e8c0a0; }
+  .ml .ln { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--rust); margin-bottom: 4px; }
+  .ml h4 { font-size: 14px; font-weight: 700; color: var(--deep); margin-bottom: 4px; }
+  .ml p { font-size: 11px; color: var(--tm); line-height: 1.6; }
+
+  .bench { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 56px; }
+  @media (max-width: 900px) { .bench { grid-template-columns: repeat(2, 1fr); } }
+  .bc {
+    background: #fff; border-radius: var(--rl); padding: 24px 20px;
+    border: 1px solid var(--bl); box-shadow: 0 2px 8px var(--sh);
+  }
+  .bc h4 { font-size: 15px; font-weight: 700; color: var(--deep); margin-bottom: 2px; }
+  .bc .stat { font-size: 12px; color: var(--tm); margin-bottom: 12px; }
+  .bc .l { font-size: 12px; color: var(--t2); line-height: 1.8; }
+  .bc .l .g { color: #0ca30c; } .bc .l .r { color: var(--rust); }
+  .bc .ins { margin-top: 10px; padding: 10px; border-radius: 6px; font-size: 12px; line-height: 1.6; }
+  .bc .ins.y { background: #fef8ed; color: #7a5a1a; }
+
+  /* Channel */
+  .ch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 56px; }
+  @media (max-width: 768px) { .ch-grid { grid-template-columns: 1fr; } }
+  .ch { border-radius: var(--rl); padding: 28px 24px; border: 1px solid var(--bl); }
+  .ch.on { background: #faf8f5; } .ch.off { background: #fff; }
+  .ch h4 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+  .ch .cr { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--bl); font-size: 13px; }
+  .ch .cr:last-child { border-bottom: none; }
+  .ch .cr .cn { color: var(--t1); font-weight: 500; }
+  .ch .cr .cj { color: var(--tm); font-size: 12px; }
+
+  /* Roadmap - compressed */
+  .rm-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .rm-timeline { font-size: 14px; font-weight: 600; color: var(--gold); background: #fef8ed; padding: 6px 14px; border-radius: 20px; }
+  .rm { display: flex; gap: 0; margin-bottom: 56px; overflow-x: auto; }
+  .rp { flex: 1; min-width: 190px; background: #fff; border: 1px solid var(--bl); padding: 24px 20px; }
+  .rp:first-child { border-radius: var(--rl) 0 0 var(--rl); }
+  .rp:last-child { border-radius: 0 var(--rl) var(--rl) 0; }
+  .rp + .rp { border-left: none; }
+  .rp .pt { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--rust); text-transform: uppercase; margin-bottom: 6px; }
+  .rp h4 { font-size: 14px; font-weight: 700; color: var(--deep); margin-bottom: 2px; }
+  .rp .ptime { font-size: 11px; color: var(--tm); margin-bottom: 14px; }
+  .rp ul { list-style: none; font-size: 12px; color: var(--t2); }
+  .rp ul li { padding: 4px 0; padding-left: 14px; position: relative; }
+  .rp ul li::before { content: ''; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+
+  /* Big quote */
+  .bigq {
+    background: var(--deep); color: var(--cream); border-radius: var(--rl);
+    padding: 48px; text-align: center; margin-bottom: 56px;
+  }
+  .bigq .ql { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 12px; text-transform: uppercase; }
+  .bigq p { font-size: 26px; font-weight: 700; line-height: 1.5; max-width: 720px; margin: 0 auto; }
+  .bigq p strong { color: #fff; }
+  .bigq .detail { font-size: 14px; color: #c3b89a; margin-top: 18px; line-height: 1.8; }
+
+  /* Risk light */
+  .risk-light { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 56px; }
+  @media (max-width: 700px) { .risk-light { grid-template-columns: 1fr; } }
+  .rl-card { background: #fff; border-radius: var(--r); padding: 20px 22px; border: 1px solid var(--bl); }
+  .rl-card h4 { font-size: 14px; font-weight: 700; color: var(--deep); margin-bottom: 8px; }
+  .rl-card p { font-size: 12px; color: var(--t2); line-height: 1.7; }
+
+  footer { text-align: center; padding-top: 48px; border-top: 1px solid var(--bl); color: var(--tm); font-size: 12px; }
+  footer strong { color: var(--deep); }
+  @media print { body { background: #fff; } .board { max-width: 100%; padding: 24px; } .mc, .pil, .ch, .rp, .bc { box-shadow: none; break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<div class="board">
+
+<!-- ════════ HERO ════════ -->
+<section class="hero">
+  <div class="brand">金猪府 · 品牌全案战略板</div>
+  <h1>养了这么多年两头乌<span>现在让它上你家餐桌</span></h1>
+  <p class="sub">自有养殖 · 国内最大两头乌企业 · 8月启动 → 农历年底交付</p>
+</section>
+
+<!-- ════════ CORE LOGIC ════════ -->
+<section class="insight">
+  <div class="lbl">核心逻辑</div>
+  <h2>不是在开发新产品。是在解决三个库存问题。</h2>
+  <div class="flow">
+    <div class="col prob">
+      <h3>▎库存痛点</h3>
+      <div class="item"><div class="ic r">🥩</div><div class="info"><strong>肉馅太多</strong><span>分割碎肉、修整肉，品质极好但卖不上价</span></div></div>
+      <div class="item"><div class="ic r">🫕</div><div class="info"><strong>猪油太多</strong><span>板油/脊膘，消化渠道单一</span></div></div>
+      <div class="item"><div class="ic r">🥓</div><div class="info"><strong>油渣用不起来</strong><span>熬油副产物，贱卖或丢弃</span></div></div>
+    </div>
+    <div class="arrows"><span>→</span><span>→</span><span>→</span></div>
+    <div class="col sol">
+      <h3>▎产品解决方案</h3>
+      <div class="item"><div class="ic y">🎯</div><div class="info"><strong>馄饨+煎饺+烤肠+肉燕+午餐肉+肉饼+虾饼</strong><span>肉馅价值最大化，从主食到快餐全覆盖</span></div></div>
+      <div class="item"><div class="ic y">🎯</div><div class="info"><strong>拌面+浇头+猪油+葱头猪油+地方面系列</strong><span>拌面是猪油的最佳载体</span></div></div>
+      <div class="item"><div class="ic y">🎯</div><div class="info"><strong>猪油渣休食 + 迷你汉堡系统</strong><span>油渣零食化，汉堡胚是午餐肉/虾饼/肉饼的销售载体</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ PRODUCT ECOSYSTEM ════════ -->
+<section class="sec">
+  <div class="sec-hd"><span class="tag">产品生态</span><h2>一头两头乌 → 三个原料流 → 全线产品</h2></div>
+  <div class="eco">
+    <div class="pig-vis">
+      <svg width="120" height="115" viewBox="0 0 140 130">
+        <ellipse cx="72" cy="78" rx="50" ry="36" fill="#2c2218"/>
+        <ellipse cx="123" cy="54" rx="17" ry="19" fill="#2c2218"/>
+        <rect x="28" y="106" width="11" height="15" rx="5" fill="#1a1210"/>
+        <rect x="52" y="108" width="11" height="13" rx="5" fill="#1a1210"/>
+        <rect x="80" y="108" width="11" height="13" rx="5" fill="#1a1210"/>
+        <rect x="100" y="106" width="11" height="15" rx="5" fill="#1a1210"/>
+        <rect x="46" y="54" width="52" height="46" rx="13" fill="#f5ead8" opacity="0.92"/>
+        <rect x="114" y="45" width="15" height="17" rx="7" fill="#f5ead8" opacity="0.85"/>
+        <ellipse cx="139" cy="55" rx="5" ry="4" fill="#1a1210"/>
+        <circle cx="128" cy="47" r="2.5" fill="#f5ead8"/>
+        <ellipse cx="114" cy="37" rx="7" ry="4" fill="#1a1210"/>
+        <path d="M22 62 Q10 52 16 36" stroke="#1a1210" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="pig-label">金华两头乌</div>
+      <div class="pig-sub">一头猪 = 三个价值流</div>
+    </div>
+    <div class="branches">
+      <div class="br meat">
+        <div class="br-title">🥩 肉馅流 · 碎肉/修整肉/前腿肉 <span class="star-badge">核心</span></div>
+        <div class="br-sub">肌内脂肪丰富 → 最适合馅料和加工品</div>
+        <div class="tags">
+          <span class="tag">鲜肉馄饨</span><span class="tag">罗勒黑虎虾馄饨</span><span class="tag">蛋黄黑虎虾馄饨</span>
+          <span class="tag">海参羊肚菌馄饨</span><span class="tag">黑松露黑虎虾馄饨</span>
+          <span class="tag">冰花煎饺</span><span class="tag">烤肠</span><span class="tag">肉燕</span>
+          <span class="tag">午餐肉</span><span class="tag">肉饼</span><span class="tag">虾饼</span>
+        </div>
+      </div>
+      <div class="br lard">
+        <div class="br-title">🫕 猪油流 · 板油/脊膘</div>
+        <div class="br-sub">慢火熬制 → 罐装猪油 + 拌面酱料体系</div>
+        <div class="tags">
+          <span class="tag">猪油</span><span class="tag">葱头猪油</span><span class="tag">猪油拌面</span>
+          <span class="tag">拌面+秘汁肉沫浇头</span><span class="tag">地方面+浇头系列</span>
+        </div>
+      </div>
+      <div class="br scrap">
+        <div class="br-title">🥓 油渣流 · 熬油副产物 <span class="star-badge">主角</span></div>
+        <div class="br-sub">过去贱卖或丢弃 → 零食化，常温长保</div>
+        <div class="tags">
+          <span class="tag">猪油渣（休食）</span>
+          <span class="tag">迷你汉堡胚</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ PRODUCT MATRIX ════════ -->
+<section class="sec">
+  <div class="sec-hd"><span class="tag">产品矩阵</span><h2>两大主打 + 三大支撑</h2></div>
+  <div class="matrix">
+    <!-- 馄饨 - MAIN -->
+    <div class="mc" style="border: 2px solid #b8452e; background: linear-gradient(180deg, #fff 0%, #fef9f8 100%);">
+      <div class="ci r">🥟</div>
+      <h4>🥇 馄饨 · 第一主打</h4>
+      <div class="cd">核心复购引擎 · 冷冻</div>
+      <ul>
+        <li>两头乌<span class="hl">鲜肉馄饨</span></li>
+        <li><span class="hl">罗勒黑虎虾</span>馄饨</li>
+        <li><span class="hl">蛋黄黑虎虾</span>馄饨</li>
+        <li><span class="hl">海参羊肚菌</span>馄饨</li>
+        <li><span class="hl">黑松露黑虎虾</span>馄饨</li>
+      </ul>
+    </div>
+    <!-- 油渣 - MAIN -->
+    <div class="mc" style="border: 2px solid #c4822e; background: linear-gradient(180deg, #fff 0%, #fefcf7 100%);">
+      <div class="ci y">🥓</div>
+      <h4>🥇 猪油渣 · 第二主打</h4>
+      <div class="cd">流量引擎 · 常温休食</div>
+      <ul>
+        <li>两头乌<span class="hl">猪油渣（休食）</span></li>
+        <li>两头乌<span class="hl">迷你汉堡胚</span></li>
+      </ul>
+    </div>
+    <!-- 煎饺烤肠 -->
+    <div class="mc">
+      <div class="ci b">🥘</div>
+      <h4>煎饺 · 烤肠 · 肉燕</h4>
+      <div class="cd">对标锋味派 · 冷冻</div>
+      <ul>
+        <li>两头乌<span class="hl">冰花煎饺</span></li>
+        <li>两头乌<span class="hl">烤肠</span></li>
+        <li>两头乌<span class="hl">肉燕</span></li>
+      </ul>
+    </div>
+    <!-- 猪油拌面 -->
+    <div class="mc">
+      <div class="ci g">🍜</div>
+      <h4>猪油 · 拌面系列</h4>
+      <div class="cd">猪油价值最大化</div>
+      <ul>
+        <li>两头乌<span class="hl">猪油</span></li>
+        <li>两头乌<span class="hl">葱头猪油</span></li>
+        <li>猪油<span class="hl">拌面</span></li>
+        <li>拌面+<span class="hl">秘汁肉沫浇头</span></li>
+        <li>地方<span class="hl">面+浇头</span>系列</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Hamburger combo row -->
+  <div style="background: linear-gradient(135deg, #f5faf2 0%, #f0f7ec 100%); border-radius: var(--rl); padding: 32px 36px; border: 1px solid #c8e0c0;">
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
+      <span style="font-size: 28px;">🍔</span>
+      <div>
+        <div style="font-size: 14px; font-weight: 700; color: #3a7d44;">迷你汉堡系统 — 胚是载体，饼是利润</div>
+        <div style="font-size: 12px; color: var(--tm);">对标花田熊（品类验证）+ 肉敢当（午餐肉打法）</div>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;">
+      <div style="background:#fff; border-radius:var(--r); padding:18px; text-align:center; border:1px solid var(--bl);">
+        <div style="font-size:28px; margin-bottom:6px;">🍞</div>
+        <div style="font-weight:700; font-size:14px; color:var(--deep);">迷你汉堡胚</div>
+        <div style="font-size:11px; color:var(--tm); margin-top:4px;">牛奶黄油配方<br>一口食大小</div>
+        <div style="margin-top:8px; padding:4px 10px; background:#edf8ef; border-radius:10px; font-size:10px; color:#3a7d44; font-weight:600; display:inline-block;">流量载体</div>
+      </div>
+      <div style="background:#fff; border-radius:var(--r); padding:18px; text-align:center; border:1px solid var(--bl);">
+        <div style="font-size:28px; margin-bottom:6px;">🥫</div>
+        <div style="font-weight:700; font-size:14px; color:var(--deep);">两头乌午餐肉</div>
+        <div style="font-size:11px; color:var(--tm); margin-top:4px;">85%+肉含量<br>独立片装</div>
+        <div style="margin-top:8px; padding:4px 10px; background:#fef0ed; border-radius:10px; font-size:10px; color:#b8452e; font-weight:600; display:inline-block;">利润核心</div>
+      </div>
+      <div style="background:#fff; border-radius:var(--r); padding:18px; text-align:center; border:1px solid var(--bl);">
+        <div style="font-size:28px; margin-bottom:6px;">🦐</div>
+        <div style="font-weight:700; font-size:14px; color:var(--deep);">两头乌虾饼</div>
+        <div style="font-size:11px; color:var(--tm); margin-top:4px;">虾肉+猪肉混合<br>鲜香弹嫩</div>
+        <div style="margin-top:8px; padding:4px 10px; background:#fef8ed; border-radius:10px; font-size:10px; color:#c4822e; font-weight:600; display:inline-block;">差异化武器</div>
+      </div>
+      <div style="background:#fff; border-radius:var(--r); padding:18px; text-align:center; border:1px solid var(--bl);">
+        <div style="font-size:28px; margin-bottom:6px;">🥩</div>
+        <div style="font-weight:700; font-size:14px; color:var(--deep);">两头乌肉饼</div>
+        <div style="font-size:11px; color:var(--tm); margin-top:4px;">纯猪肉饼<br>经典百搭</div>
+        <div style="margin-top:8px; padding:4px 10px; background:#fef0ed; border-radius:10px; font-size:10px; color:#b8452e; font-weight:600; display:inline-block;">经典复购</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ BENCHMARKS ════════ -->
+<section class="sec">
+  <div class="sec-hd"><span class="tag">对标学习</span><h2>四家品牌 · 各取所长</h2></div>
+  <div class="bench">
+    <div class="bc">
+      <h4>锋味派</h4>
+      <div class="stat">4年15亿 · 烤肠品类第一</div>
+      <div class="l">
+        <span class="g">✅ 单品爆破 + OEM轻资产 + 内容驱动</span><br>
+        <span class="r">❌ 明星IP依赖 + 品类过度扩张</span>
+      </div>
+      <div class="ins y">🎯 煎饺+烤肠直接对标锋味派同品类，用两头乌品质做降维打击</div>
+    </div>
+    <div class="bc">
+      <h4>南食召</h4>
+      <div class="stat">13年 · 中国版Whole Foods</div>
+      <div class="l">
+        <span class="g">✅ 干净标签 + 产品精而少 + 创始人内容</span><br>
+        <span class="r">❌ 定价太高 + 节奏太慢</span>
+      </div>
+      <div class="ins y">🎯 配料表干净，调味克制，让两头乌肉味自己说话</div>
+    </div>
+    <div class="bc">
+      <h4>肉敢当</h4>
+      <div class="stat">新锐品牌 · 对标中国荷美尔</div>
+      <div class="l">
+        <span class="g">✅ 午餐肉大单品（85%+肉含量、独立片装、0添加）</span><br>
+        <span class="r">❌ 融资停滞天使轮 + 线下薄弱</span>
+      </div>
+      <div class="ins y">🎯 学它的午餐肉产品形态（独立片装+干净配料），用两头乌品质碾压</div>
+    </div>
+    <div class="bc">
+      <h4>花田熊</h4>
+      <div class="stat">儿童食品 · 年GMV 1.3亿 · 抖音食品前10</div>
+      <div class="l">
+        <span class="g">✅ 迷你汉堡胚验证需求 + 创始人IP + 不割韭菜</span><br>
+        <span class="r">❌ 汉堡胚非核心爆款 + 壁垒低</span>
+      </div>
+      <div class="ins y">🎯 学汉堡系统逻辑（胚是载体→带动夹心产品），用两头乌肉饼/虾饼做壁垒</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ BRAND PILLARS ════════ -->
+<section class="sec">
+  <div class="sec-hd"><span class="tag">品牌定位</span><h2>三层信任，一道门槛</h2></div>
+  <div class="pillars">
+    <div class="pil">
+      <div class="n">01</div>
+      <h4>品种信任</h4>
+      <p>"是不是真两头乌？看牌子就行。"金猪府 = 不用怀疑品种。自有养殖，国内最大两头乌企业。</p>
+    </div>
+    <div class="pil">
+      <div class="n">02</div>
+      <h4>产品信任</h4>
+      <p>所有产品的肉、猪油、油渣，全部来自金猪府自有两头乌。配料表干净，调味克制，猪肉本味说话。</p>
+    </div>
+    <div class="pil">
+      <div class="n">03</div>
+      <h4>成本门槛</h4>
+      <p>自有养殖 = 原料成本优势。这个品质卖这个价格，别人做不到。好猪肉，不用贵。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ MOAT ════════ -->
+<section class="sec">
+  <div class="sec-hd"><span class="tag">竞争壁垒</span><h2>四层护城河</h2></div>
+  <div class="moat">
+    <div class="ml"><div class="ln">Layer 1</div><h4>品牌信任</h4><p>"做了这么多年两头乌"<br>消费者不用怀疑品种</p></div>
+    <div class="ml"><div class="ln">Layer 2</div><h4>品种独占</h4><p>国家级保种品种<br>生长周期10-12个月<br>产能天然受限</p></div>
+    <div class="ml"><div class="ln">Layer 3</div><h4>成本优势</h4><p>自有养殖，国内最大<br>原料成本可控<br>竞品无法跟进</p></div>
+    <div class="ml"><div class="ln">Layer 4</div><h4>全链掌控</h4><p>养殖→屠宰→加工→品牌→渠道<br>没有中间商</p></div>
+  </div>
+</section>
+
+<!-- ════════ CHANNELS ════════ -->
+<section class="sec">
+  <div class="sec-hd"><span class="tag">渠道策略</span><h2>线上破圈 · 线下复购 · 私域沉淀</h2></div>
+  <div class="ch-grid">
+    <div class="ch on">
+      <h4>📱 线上（破圈引擎）</h4>
+      <div class="cr"><span class="cn">抖音</span><span class="cj">熬油渣内容 → 达人分销 → 品牌自播</span></div>
+      <div class="cr"><span class="cn">小红书</span><span class="cj">煮馄饨+汉堡DIY场景种草</span></div>
+      <div class="cr"><span class="cn">天猫旗舰店</span><span class="cj">信任锚点 + 搜索承接</span></div>
+      <div class="cr"><span class="cn">微信私域</span><span class="cj">会员复购 + 新品内测 + 食谱分发</span></div>
+    </div>
+    <div class="ch off">
+      <h4>🏪 线下（复购阵地）</h4>
+      <div class="cr"><span class="cn">盒马鲜生</span><span class="cj">馄饨+煎饺冷冻柜，猪油调味品货架</span></div>
+      <div class="cr"><span class="cn">叮咚买菜</span><span class="cj">华东即时配送，快速起量</span></div>
+      <div class="cr"><span class="cn">便利店（罗森/全家）</span><span class="cj">猪油渣+汉堡胚，常温货架</span></div>
+      <div class="cr"><span class="cn">金猪府体验空间</span><span class="cj">杭州据点：现熬猪油+现煮馄饨+零售</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ ROADMAP ════════ -->
+<section class="sec">
+  <div class="sec-hd">
+    <span class="tag">执行路线</span>
+    <h2>8月启动 → 农历年底 · 5个月冲刺</h2>
+  </div>
+  <div class="rm">
+    <div class="rp">
+      <div class="pt">Phase 1</div><h4>筹备打样</h4><div class="ptime">8月 — 9月中</div>
+      <ul>
+        <li>馄饨/油渣/煎饺/烤肠/午餐肉打样</li>
+        <li>汉堡胚供应商对接</li>
+        <li>包装设计+合规检测</li>
+        <li>天猫旗舰店开通</li>
+        <li>内部盲测+私域内测</li>
+      </ul>
+    </div>
+    <div class="rp">
+      <div class="pt">Phase 2</div><h4>上线破圈</h4><div class="ptime">9月中 — 11月</div>
+      <ul>
+        <li>猪油渣抖音达人分销起盘</li>
+        <li>馄饨/煎饺进盒马测试</li>
+        <li>迷你汉堡DIY内容铺量</li>
+        <li>小红书KOC种草</li>
+        <li>拌面/猪油产品同步上线</li>
+      </ul>
+    </div>
+    <div class="rp">
+      <div class="pt">Phase 3</div><h4>年货冲刺</h4><div class="ptime">12月 — 农历年底</div>
+      <ul>
+        <li>年货季礼盒（馄饨+油渣+猪油+汉堡组合）</li>
+        <li>盒马华东门店扩展</li>
+        <li>油渣+汉堡胚进便利店</li>
+        <li>达人矩阵扩大+品牌自播启动</li>
+        <li>杭州体验空间开业</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ RISK ════════ -->
+<section class="sec">
+  <div class="sec-hd"><span class="tag">风险控制</span><h2>轻资产 · 控库存 · 管包材</h2></div>
+  <div class="risk-light">
+    <div class="rl-card">
+      <h4>📦 库存管控</h4>
+      <p>小批量多频次生产，首单小批量起，卖完再补。不压库存，不赌爆款。冻品和常温品分开管理，保质期短的优先周转。</p>
+    </div>
+    <div class="rl-card">
+      <h4>📐 包材管控</h4>
+      <p>首批包材按最小起订量采购，通用物料（外箱、冰袋、胶带）不过度定制。设计确认后先打样确认实物效果，再下大货。</p>
+    </div>
+    <div class="rl-card">
+      <h4>🔍 品质管控</h4>
+      <p>每批次产品送第三方检测。产品责任险覆盖全线产品。品控标准写入代工合同，原料自己供，配方自己定，成品留样。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ BIG QUOTE ════════ -->
+<section class="bigq">
+  <div class="ql">一句话总结</div>
+  <p>
+    金猪府不是在<strong>"开发新产品"</strong>，<br>
+    是在用<strong>品牌和渠道</strong>，<br>
+    把一头两头乌身上<strong>每一块肉、每一滴油</strong>的价值<br>
+    变现到极致。
+  </p>
+  <div class="detail">
+    🥇 主打：馄饨 + 猪油渣<br>
+    🥈 支撑：煎饺 · 烤肠 · 肉燕 · 午餐肉 · 肉饼 · 虾饼 · 汉堡胚<br>
+    🥉 延伸：猪油 · 葱头猪油 · 拌面 · 浇头 · 地方面系列
+  </div>
+</section>
+
+<footer>
+  <p><strong>金猪府品牌全案 V7.0 · 战略可视化板</strong></p>
+  <p>2026年7月28日 · 对标：锋味派 · 南食召 · 肉敢当 · 花田熊</p>
+  <p style="margin-top:4px;">周期：2026年8月 — 农历年底（约5个月）</p>
+</footer>
+
+</div>
+</body>
+</html>
